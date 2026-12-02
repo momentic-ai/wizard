@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.9.7
+
+### Patch Changes
+
+- b53f041: Security patches.
+
 ## 1.9.6
 
 ### Patch Changes
