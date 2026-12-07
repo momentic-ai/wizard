@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.9.8
+
+### Patch Changes
+
+- 72527da: Use organization instead of workspace in CLI messages and setup copy.
+
 ## 1.9.7
 
 ### Patch Changes
