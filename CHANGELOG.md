@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.9.9
+
+### Patch Changes
+
+- 1e6619d: Choose Product Hunt as a source during setup.
+
 ## 1.9.8
 
 ### Patch Changes
