@@ -1,5 +1,13 @@
 # @momentic/wizard
 
+## 1.9.10
+
+### Patch Changes
+
+- 76d9a79: The wizard now retries `npm install` with `--legacy-peer-deps` when your project has a peer-dependency conflict, even when npm prints a long dependency tree.
+- cc145e8: On Windows, if npm can't finish installing Momentic because a directory isn't empty, the wizard tells you how to recover.
+- ec05ac0: When permissions prevent the wizard from creating `package.json`, it tells you to rerun setup in a project folder you can write to.
+
 ## 1.9.9
 
 ### Patch Changes
