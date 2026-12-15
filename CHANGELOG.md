@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.10.0
+
+### Minor Changes
+
+- 8c6729c: Use local MCP tools for documentation, run history, and quarantines with one CLI sign-in.
+
 ## 1.9.10
 
 ### Patch Changes
