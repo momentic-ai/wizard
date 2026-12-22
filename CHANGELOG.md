@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.10.1
+
+### Patch Changes
+
+- ccc6bd3: The wizard creates a package.json when a project has none, exits with an error when the sample test fails, and its MCP sign-in tip uses your project's package manager.
+
 ## 1.10.0
 
 ### Minor Changes
