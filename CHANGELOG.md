@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.10.2
+
+### Patch Changes
+
+- a5b6e3c: Bump bundled js-yaml to 4.3.3 to fix a denial-of-service advisory.
+
 ## 1.10.1
 
 ### Patch Changes
