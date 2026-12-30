@@ -5,14 +5,12 @@
 
 [npm]: https://img.shields.io/npm/v/@momentic/wizard.svg?style=flat-square
 
-The official onboarding wizard for [Momentic](https://momentic.ai). It walks you
-through picking your testing platforms (web / iOS / Android), installing the
-matching Momentic CLI(s), configuring an API key, and scaffolding your first
-end-to-end test, all in a single command.
+Use the [Momentic](https://momentic.ai) wizard to set up web, iOS, or Android
+tests in your project.
 
 **Learn more in the [official documentation](https://momentic.ai/docs)**.
 
-## Get Started
+## Get started
 
 Run the wizard inside your project directory:
 
@@ -20,21 +18,33 @@ Run the wizard inside your project directory:
 npx @momentic/wizard@latest
 ```
 
-The wizard will:
+If the directory already has a Momentic config, the wizard checks your browser
+installation and offers to configure your coding agent. It skips the sample
+test.
 
-1. Detect your package manager (npm, pnpm, yarn, bun).
-2. Ask which platforms you want to test: **web**, **iOS**, **Android**
-   (multi-select).
-3. Prompt you to sign in with your Momentic account in the browser, or skip.
-4. Install the matching CLI(s):
-   [`momentic`](https://www.npmjs.com/package/momentic) for web,
-   [`momentic-mobile`](https://www.npmjs.com/package/momentic-mobile) for iOS /
-   Android.
-5. Create a `momentic.config.yaml` file.
-6. For iOS / Android, print a checklist of local prerequisites (Xcode/idb for
-   iOS; Java, `ANDROID_HOME`, adb for Android) and link to the relevant
-   quickstart.
-7. Print the next commands to run, tailored per platform.
+For a new project:
+
+1. Choose **Web**, **iOS**, or **Android**. Pass `--platform` to skip this
+   prompt.
+2. Sign in with your Momentic account in the browser. The wizard skips sign-in
+   if it has a valid saved login or API key.
+3. The wizard uses your project's package manager to install
+   [`momentic`](https://www.npmjs.com/package/momentic) for web or
+   [`momentic-mobile`](https://www.npmjs.com/package/momentic-mobile) for iOS
+   and Android. Confirm the local project name for `momentic.config.yaml`. The
+   wizard writes the config and a sample test. If the prerequisites are met, it
+   runs the sample.
+4. The wizard opens the sample in the local run viewer while it uploads the
+   result to Momentic. Press `Ctrl+C` to stop the viewer. To reopen the same
+   run, use the `results view` command the wizard prints.
+5. The wizard prints commands to rerun the sample and set up your coding agent,
+   plus a
+   [GitHub Actions guide](https://momentic.ai/docs/running-tests/ci/github-actions)
+   for running tests in CI. Run the setup command in the same project directory
+   to choose your agent without running the sample again.
+
+You can inspect the local result without completing web onboarding. When you
+visit the dashboard, finish any remaining setup to see your uploaded runs.
 
 ## Subcommands
 
@@ -57,14 +67,15 @@ The flags that matter most for CI and coding agents — `-y` / `--yes`,
 
 ## Non-interactive mode (CI & coding agents)
 
-The wizard normally prompts for the platform, sign-in, project name, and which
-coding agents to wire up. When there is no TTY (CI, or a coding agent like
-Claude Code / Cursor shelling out), or when you pass `-y` / `--yes`, it runs
-**non-interactively** and never prompts:
+The wizard skips terminal prompts when it runs without a TTY, in CI, or with
+`-y` / `--yes`.
+
+Non-interactive runs use the dashboard link instead of starting a local viewer.
 
 - **Auth** comes from `--api-key` / `MOMENTIC_API_KEY` (validated against the
-  server), falling back to `~/.momentic/auth.json`. If neither is present it
-  exits with a clear message instead of opening a browser or hanging.
+  server), falling back to `~/.momentic/auth.json`. In CI or with `--yes`, the
+  wizard requires one of these credentials. Without a TTY, the wizard can also
+  print a sign-in URL and code for you to use in your browser.
 - **Platform** uses `--platform` (defaults to `web`).
 - **Project name** uses the directory / `package.json` name.
 - **Coding agents** default to the ones detected in your environment plus
