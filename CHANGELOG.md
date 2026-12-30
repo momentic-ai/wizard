@@ -1,5 +1,11 @@
 # @momentic/wizard
 
+## 1.10.4
+
+### Patch Changes
+
+- 1dbd0e2: The wizard skips the organization name and referral questions. In an interactive terminal, it opens the sample locally while uploading the result to Momentic. Instead of asking you to choose a coding agent, it prints an optional setup command at the end.
+
 ## 1.10.3
 
 ### Patch Changes
