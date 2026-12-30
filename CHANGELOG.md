@@ -1,5 +1,13 @@
 # @momentic/wizard
 
+## 1.10.3
+
+### Patch Changes
+
+- 1768bab: After your web sample passes, the wizard waits up to two seconds for its run group before opening the dashboard.
+- 4af47f7: The wizard uses the same environment for browser sign-in, sample uploads and dashboard links when you set `--server` or `MOMENTIC_SERVER`.
+- dff297c: security fixes
+
 ## 1.10.2
 
 ### Patch Changes
